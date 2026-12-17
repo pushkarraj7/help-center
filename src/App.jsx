@@ -12,17 +12,6 @@ import Workspaces from "./pages/features/Workspaces";
 import Campaigns from "./pages/features/Campaigns";
 import Automations from "./pages/features/Automations";
 import ControlCenter from "./pages/features/ControlCenter";
-import Hero from "./components/Hero";
-import SupportSection from "./components/SupportSection";
-
-function HelpHome() {
-  return (
-    <>
-      <Hero />
-      <SupportSection />
-    </>
-  );
-}
 export default function App() {
   return (
     <Routes>
