@@ -8,8 +8,8 @@ import {
   Megaphone,
   Workflow,
   Settings2,
-  MessageCircle,
 } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 
 export const features = [
   {
@@ -75,7 +75,7 @@ export const features = [
   {
     slug: "whatsapp",
     title: "WhatsApp",
-    icon: MessageCircle,
+    icon: FaWhatsapp,
     desc: "Connect WhatsApp and work with Arazen from your phone.",
     articles: [
       {

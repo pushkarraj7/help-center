@@ -26,10 +26,10 @@ const guides = {
 
 // Same colours as the tiles in helpCards.js
 const COLORS = {
-  "business-pulse": "#1da27a",
+  "business-pulse": "#0284c7",
   "projects-and-tasks": "#2c5697",
   inbox: "#e8793a",
-  whatsapp: "#25a05a",
+  whatsapp: "#25D366",
   files: "#e3a02f",
   "command-center": "#7b35ed",
   workspaces: "#c2417d",

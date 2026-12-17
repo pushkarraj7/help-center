@@ -1,3 +1,4 @@
+import { Mail, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 import logo from "../assets/Asset 3.png";
 import { features } from "../data/features";
@@ -86,6 +87,15 @@ const socials = [
   },
 ];
 
+const legalLinks = [
+  { label: "Privacy Policy", href: "https://arazen.io/privacy-policy.html" },
+  {
+    label: "Terms & Conditions",
+    href: "https://arazen.io/terms-conditions.html",
+  },
+  { label: "Compliance", href: "https://arazen.io/compliance.html" },
+];
+
 const linkClass =
   "group relative text-sm text-gray-500 transition-colors duration-300 hover:text-brand-purple";
 
@@ -114,54 +124,94 @@ export default function Footer() {
         className="pointer-events-none absolute -right-20 bottom-0 h-48 w-48 rounded-full bg-brand-purple/10 blur-3xl"
       />
 
-      <div className="relative mx-auto px-6 py-8">
-        <div className="grid gap-8 md:grid-cols-12">
+      <div className="relative mx-auto max-w-7xl px-6 py-8">
+        <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between md:gap-12">
           {/* Brand */}
-          <div className="md:col-span-4">
+          <div className="md:max-w-lg">
             <Link to="/" className="inline-block">
               <img src={logo} alt="Arazen" className="h-8 w-auto" />
             </Link>
-            <p className="mt-3 max-w-xs text-sm leading-relaxed text-gray-500">
-              Quick guides and answers for every Arazen feature.
+            <p className="mt-3 text-sm leading-relaxed text-gray-500">
+              Your complete resource for getting the most out of Arazen. Clear
+              guides, step-by-step walkthroughs and expert support to help your
+              team move faster and work with confidence.
             </p>
+
+            <ul className="mt-4 max-w-xs space-y-3">
+              <li>
+                <a
+                  href="mailto:hello@arazen.io"
+                  className="group flex items-center gap-3 text-sm text-gray-500 transition-colors duration-300 hover:text-brand-purple"
+                >
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-orange/10 text-brand-orange transition-colors duration-300 group-hover:bg-brand-purple/10 group-hover:text-brand-purple">
+                    <Mail className="h-4 w-4" />
+                  </span>
+                  hello@arazen.io
+                </a>
+              </li>
+              <li className="flex items-start gap-3 text-sm leading-relaxed text-gray-500">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-orange/10 text-brand-orange">
+                  <MapPin className="h-4 w-4" />
+                </span>
+                <span className="pt-1">
+                  2 Venture Drive, #11-30 Vision Exchange, Singapore 608526
+                </span>
+              </li>
+            </ul>
           </div>
 
-          {/* Features */}
-          <nav className="md:col-span-5" aria-label="Features">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-brand-gray">
-              Explore
-            </h4>
-            <ul className="mt-3 grid grid-cols-2 gap-x-6 gap-y-2">
-              {features.map((f) => (
-                <li key={f.slug}>
-                  <Link to={`/${f.slug}`} className={linkClass}>
-                    {f.title}
+          {/* Explore (centre) + Help (right) */}
+          <div className="flex flex-col gap-8 sm:flex-row sm:gap-12 md:contents">
+            {/* Features */}
+            <nav aria-label="Features">
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-brand-gray">
+                Explore
+              </h4>
+              <ul className="mt-3 grid grid-flow-col grid-rows-5 gap-x-12 gap-y-2.5">
+                {features.map((f) => (
+                  <li key={f.slug}>
+                    <Link to={`/${f.slug}`} className={linkClass}>
+                      {f.title}
+                      <Underline />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            {/* Help */}
+            <div>
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-brand-gray">
+                Help
+              </h4>
+              <ul className="mt-3 space-y-2.5">
+                <li>
+                  <Link to="/" className={linkClass}>
+                    Help Center Home
                     <Underline />
                   </Link>
                 </li>
-              ))}
-            </ul>
-          </nav>
-
-          {/* Help */}
-          <div className="md:col-span-3">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-brand-gray">
-              Help
-            </h4>
-            <ul className="mt-3 space-y-2">
-              <li>
-                <Link to="/" className={linkClass}>
-                  Help Center Home
-                  <Underline />
-                </Link>
-              </li>
-              <li>
-                <a href="mailto:support@arazen.io" className={linkClass}>
-                  Contact Support
-                  <Underline />
-                </a>
-              </li>
-            </ul>
+                <li>
+                  <a href="mailto:support@arazen.io" className={linkClass}>
+                    Contact Support
+                    <Underline />
+                  </a>
+                </li>
+                {legalLinks.map((l) => (
+                  <li key={l.label}>
+                    <a
+                      href={l.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={linkClass}
+                    >
+                      {l.label}
+                      <Underline />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
 

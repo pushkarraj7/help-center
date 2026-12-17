@@ -5,10 +5,12 @@ import ProductTiles from "./ProductTiles";
 export default function SupportSection() {
   return (
     <section className="px-4 pt-[48px] pb-[80px] sm:px-8 min-[900px]:px-12">
-      <div className="mx-auto w-full">
+      <div className="mx-auto w-full max-w-[920px]">
         <div className="text-center">
-          <h2 className="mb-3 text-[clamp(28px,4vw,46px)] font-medium">Arazen-wide support</h2>
-          <p className="mb-10 text-xl text-muted">Get help with your Arazen account and features</p>
+          <h2 className="mb-10 font-['Sora'] text-[clamp(24px,3vw,38px)] font-semibold leading-tight">
+            Get help with your <span className="animate-character">Arazen</span>{" "}
+            account and features
+          </h2>
         </div>
 
         <ProductTiles />

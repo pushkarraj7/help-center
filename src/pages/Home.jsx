@@ -33,17 +33,10 @@ export default function Home() {
           className="pointer-events-none absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-brand-purple/15 blur-3xl"
         />
 
-<div className="relative mx-auto px-4 sm:px-6">
-  <div className="mx-auto mb-8 max-w-2xl text-center sm:mb-14">
-            <span className="inline-flex items-center gap-2 rounded-full border border-brand-orange/20 bg-white/80 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-brand-orange shadow-sm backdrop-blur">
-              <span className="h-1.5 w-1.5 rounded-full bg-brand-orange" />
-              Arazen-wide support
-            </span>
-            <h2 className="mt-5 text-3xl font-bold tracking-tight text-brand-gray sm:text-4xl lg:text-5xl">
-              Support for{" "}
-              <span className="bg-gradient-to-r from-brand-orange to-brand-purple bg-clip-text text-transparent">
-                Arazen
-              </span>
+        <div className="relative mx-auto max-w-[1400px] px-4 sm:px-6">
+          <div className="mx-auto mb-8 max-w-2xl text-center sm:mb-14">
+            <h2 className="font-['Sora'] text-[clamp(30px,4.4vw,58px)] font-semibold leading-tight text-brand-gray">
+              Support for <span className="animate-character">Arazen</span>
             </h2>
             <p className="mt-4 text-base text-gray-500 sm:text-lg">
               Quick steps, clear answers.
