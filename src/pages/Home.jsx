@@ -1,14 +1,13 @@
 import Hero from "../components/Hero";
 import FeatureCard from "../components/FeatureCard";
 import { features } from "../data/features";
-// import Highlights from "../components/Highlights";
 
 // const FEATURED = [0, 5, 8]; // wide cards
 export default function Home() {
   return (
     <>
       <Hero />
-      <section className="relative overflow-hidden bg-gradient-to-b from-white via-[#fff7ef] to-[#f8f5ff] py-12 sm:py-24">
+      <section className="snap-section relative flex flex-col justify-center overflow-hidden bg-gradient-to-b from-white via-[#fff7ef] to-[#f8f5ff] py-12 sm:py-24">
         {/* dot grid, faded at the edges */}
         <div
           aria-hidden="true"
@@ -33,7 +32,7 @@ export default function Home() {
           className="pointer-events-none absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-brand-purple/15 blur-3xl"
         />
 
-        <div className="relative mx-auto max-w-[1400px] px-4 sm:px-6">
+        <div className="relative mx-auto w-full max-w-[1300px] px-4 sm:px-6">
           <div className="mx-auto mb-8 max-w-2xl text-center sm:mb-14">
             <h2 className="font-['Sora'] text-[clamp(30px,4.4vw,58px)] font-semibold leading-tight text-brand-gray">
               Support for <span className="animate-character">Arazen</span>
@@ -42,21 +41,6 @@ export default function Home() {
               Quick steps, clear answers.
             </p>
           </div>
-
-          {/* <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {features.map((feature, i) => (
-              <div
-                key={feature.slug}
-                className={`h-full ${FEATURED.includes(i) ? "lg:col-span-2" : ""}`}
-              >
-                <FeatureCard
-                  feature={feature}
-                  index={i}
-                  featured={FEATURED.includes(i)}
-                />
-              </div>
-            ))}
-          </div> */}
 
           <div className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
             {features.map((feature, i) => (

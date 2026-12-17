@@ -13,7 +13,7 @@ export default function Hero() {
   }
 
   return (
-    <section className="hero-bg flex min-h-[calc(100svh-72px)] w-full flex-col items-center justify-center px-4 py-12 text-center sm:px-6">
+    <section className="snap-section hero-bg flex min-h-[calc(100svh-72px)] w-full flex-col items-center justify-center px-4 py-12 text-center sm:px-6">
       <img
         className="animate-logo-spin mb-5 h-14 w-14 object-contain sm:mb-6 sm:h-20 sm:w-20"
         src={logo}
@@ -29,7 +29,7 @@ export default function Hero() {
       </p>
 
       <form
-        className="mx-auto flex w-full max-w-[920px] items-center gap-3 rounded-full border border-orange-100 bg-white py-2 pr-2 pl-5 text-muted shadow-[0_16px_40px_rgba(255,138,0,0.16)] transition focus-within:border-orange-400 focus-within:ring-4 focus-within:ring-orange-200/60 sm:py-3 sm:pr-3 sm:pl-7"
+        className="mx-auto flex w-full max-w-[1100px] items-center gap-3 rounded-full border border-orange-100 bg-white py-2 pr-2 pl-5 text-muted shadow-[0_16px_40px_rgba(255,138,0,0.16)] transition focus-within:border-orange-400 focus-within:ring-4 focus-within:ring-orange-200/60 sm:py-3 sm:pr-3 sm:pl-7"
         onSubmit={handleSubmit}
         role="search"
       >

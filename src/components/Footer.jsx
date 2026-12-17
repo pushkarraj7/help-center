@@ -7,14 +7,14 @@ const stroke = {
   fill: "none",
   stroke: "currentColor",
   strokeWidth: 2,
-  strokeLinecap: "round",
+  strokeLinecap: "round", 
   strokeLinejoin: "round",
 };
 
 const socials = [
   {
     name: "Instagram",
-    href: "https://instagram.com/",
+    href: "https://www.instagram.com/arazen.io/",
     icon: (
       <svg viewBox="0 0 24 24" {...stroke}>
         <rect x="2" y="2" width="20" height="20" rx="5" />
@@ -27,7 +27,7 @@ const socials = [
   },
   {
     name: "X",
-    href: "https://x.com/",
+    href: "https://x.com/Arazen_io",
     icon: (
       <svg viewBox="0 0 24 24" {...stroke}>
         <path d="M4 4l11.733 16h4.267l-11.733 -16z" />
@@ -39,7 +39,7 @@ const socials = [
   },
   {
     name: "Facebook",
-    href: "https://facebook.com/",
+    href: "https://www.facebook.com/Arazen.io",
     icon: (
       <svg viewBox="0 0 24 24" {...stroke}>
         <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
@@ -48,33 +48,33 @@ const socials = [
     color: "#1877F2",
     bg: "#1877F2",
   },
-  {
-    name: "YouTube",
-    href: "https://youtube.com/",
-    icon: (
-      <svg viewBox="0 0 24 24" {...stroke}>
-        <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />
-        <path d="m10 15 5-3-5-3z" />
-      </svg>
-    ),
-    color: "#FF0000",
-    bg: "#FF0000",
-  },
-  {
-    name: "Threads",
-    href: "https://threads.net/",
-    icon: (
-      <svg viewBox="0 0 24 24" {...stroke}>
-        <circle cx="12" cy="12" r="4" />
-        <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8" />
-      </svg>
-    ),
-    color: "#000000",
-    bg: "#000000",
-  },
+  // {
+  //   name: "YouTube",
+  //   href: "https://youtube.com/",
+  //   icon: (
+  //     <svg viewBox="0 0 24 24" {...stroke}>
+  //       <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />
+  //       <path d="m10 15 5-3-5-3z" />
+  //     </svg>
+  //   ),
+  //   color: "#FF0000",
+  //   bg: "#FF0000",
+  // },
+  // {
+  //   name: "Threads",
+  //   href: "https://threads.net/",
+  //   icon: (
+  //     <svg viewBox="0 0 24 24" {...stroke}>
+  //       <circle cx="12" cy="12" r="4" />
+  //       <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8" />
+  //     </svg>
+  //   ),
+  //   color: "#000000",
+  //   bg: "#000000",
+  // },
   {
     name: "LinkedIn",
-    href: "https://linkedin.com/",
+    href: "https://www.linkedin.com/company/arazen-io/",
     icon: (
       <svg viewBox="0 0 24 24" {...stroke}>
         <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />

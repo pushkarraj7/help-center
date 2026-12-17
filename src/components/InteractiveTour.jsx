@@ -4,11 +4,13 @@ import {
   ArrowRight,
   Lightbulb,
   MousePointerClick,
+  Play,
 } from "lucide-react";
 
 export default function InteractiveTour({ tour }) {
   const [screenIdx, setScreenIdx] = useState(0);
   const [activeIdx, setActiveIdx] = useState(0);
+  const [started, setStarted] = useState(false);
 
   const [ratios, setRatios] = useState({});
   const ratio = ratios[screenIdx] ?? 16 / 9;
@@ -44,7 +46,9 @@ export default function InteractiveTour({ tour }) {
             Interactive tour
           </h2>
           <p className="text-sm text-gray-500">
-            Click any numbered dot to see what it does.
+            {started
+              ? "Use the arrows to move through each step."
+              : "Start the tour to explore this screen step by step."}
           </p>
         </div>
         <div className="no-scrollbar flex w-full gap-1 overflow-x-auto rounded-full bg-gray-100 p-1 sm:w-auto sm:max-w-full">
@@ -64,9 +68,13 @@ export default function InteractiveTour({ tour }) {
         </div>
       </div>
 
-      <div className="grid items-stretch gap-5 lg:grid-cols-12">
+      <div className="flex flex-col lg:flex-row lg:items-stretch">
         {/* Screenshot */}
-        <div className="min-w-0 lg:col-span-8">
+        <div
+          className={`relative w-full min-w-0 transition-[width] duration-700 ease-in-out motion-reduce:transition-none ${
+            started ? "lg:w-2/3" : "lg:w-full"
+          }`}
+        >
           <div
             ref={viewRef}
             className="no-scrollbar overflow-x-auto rounded-3xl"
@@ -86,71 +94,76 @@ export default function InteractiveTour({ tour }) {
                     [screenIdx]: e.target.naturalWidth / e.target.naturalHeight,
                   }))
                 }
-                className="fade-up absolute inset-0 h-full w-full select-none object-cover"
+                className="fade-up absolute inset-0 h-full w-full select-none object-cover contrast-125 saturate-125"
               />
 
-              {/* Spotlight */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute rounded-2xl border-2 border-brand-purple transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)]"
-                style={{
-                  left: `${spot.x}%`,
-                  top: `${spot.y}%`,
-                  width: `${spot.w}%`,
-                  height: `${spot.h}%`,
-                  boxShadow: "0 0 0 9999px rgba(255,255,255,0.72)",
-                }}
-              />
-
-              {/* Numbered dots */}
-              {spots.map((s, i) => {
-                const on = i === activeIdx;
-                const [dx, dy] = s.dot ?? [s.x, s.y];
-                return (
-                  <button
-                    key={s.title}
-                    onClick={() => setActiveIdx(i)}
-                    aria-label={s.title}
-                    className={`group absolute -translate-x-1/2 -translate-y-1/2 ${
-                      on ? "z-20" : "z-10"
-                    }`}
+              {started && (
+                <>
+                  {/* Spotlight */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute rounded-xl border-2 border-brand-purple transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)]"
                     style={{
-                      left: `max(14px, ${dx}%)`,
-                      top: `max(14px, ${dy}%)`,
+                      left: `calc(${spot.x}% - 4px)`,
+                      top: `calc(${spot.y}% - 4px)`,
+                      width: `calc(${spot.w}% + 8px)`,
+                      height: `calc(${spot.h}% + 8px)`,
+                      boxShadow:
+                        "0 0 0 4px rgba(124,58,237,0.2), 0 0 28px rgba(124,58,237,0.6), 0 0 0 9999px rgba(17,24,39,0.32)",
                     }}
                   >
-                    {!on && (
-                      <span className="absolute inset-0 animate-ping rounded-full bg-brand-orange/50" />
-                    )}
-                    <span
-                      className={`relative flex items-center justify-center rounded-full text-[11px] font-bold text-white ring-2 ring-white transition-all duration-300 group-hover:scale-125 ${
-                        on
-                          ? "h-7 w-7 scale-110 bg-brand-purple shadow-lg shadow-brand-purple/40"
-                          : "h-6 w-6 bg-brand-orange shadow-md shadow-brand-orange/30"
-                      }`}
-                    >
-                      {i + 1}
-                    </span>
-                    <span
-                      className={`pointer-events-none absolute top-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-brand-gray px-2.5 py-1 text-[11px] font-medium text-white opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100 ${
-                        dx > 70 ? "right-9" : "left-9"
-                      }`}
-                    >
-                      {s.title}
-                    </span>
+                    <span className="absolute -inset-1.5 animate-pulse rounded-2xl border-2 border-brand-orange/70" />
+                    <span className="absolute -left-1 -top-1 h-4 w-4 rounded-tl-xl border-l-4 border-t-4 border-brand-orange" />
+                    <span className="absolute -right-1 -top-1 h-4 w-4 rounded-tr-xl border-r-4 border-t-4 border-brand-orange" />
+                    <span className="absolute -bottom-1 -left-1 h-4 w-4 rounded-bl-xl border-b-4 border-l-4 border-brand-orange" />
+                    <span className="absolute -bottom-1 -right-1 h-4 w-4 rounded-br-xl border-b-4 border-r-4 border-brand-orange" />
+                  </div>
+
+                  {/* Current pointer only */}
+                  <span
+                    className="pointer-events-none absolute z-20 flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-brand-purple text-xs font-bold text-white shadow-lg ring-2 ring-white transition-all duration-500"
+                    style={{
+                      left: `max(14px, calc(${spot.x}% - 4px))`,
+                      top: `max(14px, calc(${spot.y}% - 4px))`,
+                    }}
+                  >
+                    {activeIdx + 1}
+                  </span>
+                </>
+              )}
+
+              {!started && (
+                <div className="absolute inset-0 flex items-center justify-center bg-gray-900/20">
+                  <button
+                    onClick={() => setStarted(true)}
+                    className="inline-flex items-center gap-2 rounded-full bg-brand-purple px-6 py-3 text-sm font-semibold text-white shadow-xl shadow-brand-purple/40 transition hover:scale-105"
+                  >
+                    <Play className="h-4 w-4 fill-current" /> Start tour
                   </button>
-                );
-              })}
+                </div>
+              )}
             </div>
           </div>
+          <p className="mt-2 text-center text-xs text-gray-400 sm:hidden">
+            Swipe to see the full screen
+          </p>
         </div>
-        <p className="mt-2 text-center text-xs text-gray-400 sm:hidden">
-          Swipe to see the full screen
-        </p>
 
         {/* Details */}
-        <div className="relative min-w-0 lg:col-span-4">
-          <div className="flex h-full flex-col overflow-hidden rounded-3xl border border-brand-purple/10 bg-gradient-to-br from-brand-purple/5 via-white to-brand-orange/5 shadow-lg shadow-brand-purple/5 lg:absolute lg:inset-0">
+        <div
+          className={`relative min-w-0 transition-[width] duration-700 ease-in-out motion-reduce:transition-none ${
+            started
+              ? "mt-5 lg:mt-0 lg:w-1/3"
+              : "h-0 overflow-hidden lg:h-auto lg:w-0"
+          }`}
+        >
+          <div
+            className={`flex h-full flex-col overflow-hidden rounded-3xl border border-brand-purple/10 bg-gradient-to-br from-brand-purple/5 via-white to-brand-orange/5 shadow-lg shadow-brand-purple/5 transition-[opacity,transform,visibility] duration-700 ease-[cubic-bezier(.34,1.56,.64,1)] motion-reduce:transition-none lg:absolute lg:inset-y-0 lg:left-5 lg:right-0 ${
+              started
+                ? "visible translate-y-0 opacity-100 delay-500"
+                : "invisible translate-y-16 opacity-0"
+            }`}
+          >
             {/* progress */}
             <div className="h-1 w-full bg-gray-100">
               <div
